@@ -1,0 +1,125 @@
+{
+  "animations" : {
+    "failed" : {
+      "frameDurationsMs" : [
+        160,
+        170,
+        135,
+        130,
+        160,
+        220,
+        175,
+        210
+      ],
+      "frames" : 8,
+      "row" : 5
+    },
+    "idle" : {
+      "frameDurationsMs" : [
+        930,
+        560,
+        115,
+        140,
+        690,
+        1040
+      ],
+      "frames" : 6,
+      "row" : 0
+    },
+    "jumping" : {
+      "frameDurationsMs" : [
+        160,
+        90,
+        145,
+        105,
+        175
+      ],
+      "frames" : 5,
+      "row" : 4
+    },
+    "review" : {
+      "frameDurationsMs" : [
+        210,
+        190,
+        165,
+        200,
+        215,
+        290
+      ],
+      "frames" : 6,
+      "row" : 8
+    },
+    "running" : {
+      "frameDurationsMs" : [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "frames" : 6,
+      "row" : 7
+    },
+    "running-left" : {
+      "frameDurationsMs" : [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "frames" : 8,
+      "row" : 2
+    },
+    "running-right" : {
+      "frameDurationsMs" : [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "frames" : 8,
+      "row" : 1
+    },
+    "waiting" : {
+      "frameDurationsMs" : [
+        290,
+        135,
+        140,
+        190,
+        235,
+        320
+      ],
+      "frames" : 6,
+      "row" : 6
+    },
+    "waving" : {
+      "frameDurationsMs" : [
+        150,
+        115,
+        145,
+        190
+      ],
+      "frames" : 4,
+      "row" : 3
+    }
+  },
+  "defaultAnimation" : "idle",
+  "description" : "小歇里的橘猫。陪你敲键盘，等你时会抬头张望。",
+  "displayName" : "咪咪",
+  "fps" : 8,
+  "frame" : {
+    "height" : 208,
+    "width" : 192
+  },
+  "id" : "xiaoxie-mimi",
+  "spritesheetPath" : "spritesheet.webp"
+}

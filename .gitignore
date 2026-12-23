@@ -1,0 +1,35 @@
+# Local outputs
+/build/
+/dist/
+/Checks/
+/.backup/
+/*.app/
+/*.dmg
+/*.zip
+/SHA256SUMS.txt
+.DS_Store
+._*
+*.dSYM/
+*.swiftdoc
+*.swiftmodule
+.swiftpm/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.log
+
+# Private configuration and user data
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.keychain*
+*.local
+rhythm*.json
+*.jsonl
+*.sqlite*
+*.crash
+*.ips
