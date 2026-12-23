@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>Download 5.6.2 for Mac</b></a> ·
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.2">ZIP and checksums</a> ·
+  <a href="https://github.com/HeiGeAi/rest/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>Download 5.6.2 for Mac</b></a> ·
+  <a href="https://github.com/HeiGeAi/rest/releases/tag/v5.6.2">ZIP and checksums</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
@@ -69,8 +69,8 @@ Break history and preferences live in `~/Library/Application Support/local.blake
 Use Xcode or Command Line Tools with a matching macOS SDK on an Apple silicon Mac. The project uses Swift, SwiftUI and AppKit and has no third-party Swift dependencies.
 
 ~~~sh
-git clone https://github.com/HeiGeAi/XiaoXie.git
-cd XiaoXie
+git clone https://github.com/HeiGeAi/rest.git
+cd rest
 ./build.sh
 open "build/休息休息.app"
 ~~~

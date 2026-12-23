@@ -3,11 +3,11 @@
 ## 5.6.2 · 2026-12-23
 
 - “小歇”改名为“休息休息”。同步更新菜单栏、面板、辅助功能标签、安装包和咪咪的宠物包说明。
-- 旧版与新版共用应用标识、本地记录和咪咪宠物标识。升级前退出旧版，无需迁移数据。原有 GitHub 地址和历史版本继续保留。
+- 旧版与新版共用应用标识、本地记录和咪咪宠物标识。升级前退出旧版，无需迁移数据。GitHub 仓库已更名为 [HeiGeAi/rest](https://github.com/HeiGeAi/rest)，历史版本仍可下载。
 
 ### English
 
-The app is now called 休息休息 (XiuXiXiuXi). Quit the old copy before opening the new one. The bundle ID, data folder, pet ID and repository URL are unchanged.
+The app is now called 休息休息 (XiuXiXiuXi). Quit the old copy before opening the new one. The bundle ID, data folder and pet ID are unchanged. The GitHub repository is now [HeiGeAi/rest](https://github.com/HeiGeAi/rest). Previous releases are still available.
 
 ## 5.6.1 · 2026-12-23
 

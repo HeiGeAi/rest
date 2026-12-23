@@ -2,7 +2,7 @@
 
 Read [the overview](README.en.md) and [privacy notes](docs/PRIVACY.md) before changing behavior. Keep user-facing UI in Simplified Chinese. The target is Apple silicon and macOS 14 or later, using Swift 5 language mode with AppKit and SwiftUI.
 
-The product name is 休息休息. Use `Info.plist` for the display name and version. Keep the repository path, `local.blake.XiaoXie` bundle and data identifier, `XiaoXieStatusItemV2` menu bar key and `xiaoxie-mimi` pet ID stable across upgrades.
+The product name is 休息休息. Use `Info.plist` for the display name and version. The GitHub repository is `HeiGeAi/rest`. Keep the `local.blake.XiaoXie` bundle and data identifier, `XiaoXieStatusItemV2` menu bar key and `xiaoxie-mimi` pet ID stable across upgrades.
 
 ## Where changes belong
 

@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>下载 Mac 版 5.6.2</b></a> ·
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.2">ZIP 与校验文件</a> ·
+  <a href="https://github.com/HeiGeAi/rest/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>下载 Mac 版 5.6.2</b></a> ·
+  <a href="https://github.com/HeiGeAi/rest/releases/tag/v5.6.2">ZIP 与校验文件</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -87,8 +87,8 @@ shasum -a 256 XiuXiXiuXi-5.6.2-arm64.zip
 需要 Apple 芯片 Mac 和带 macOS SDK 的 Xcode 或命令行工具。使用原生 Swift、SwiftUI 和 AppKit，无需安装第三方 Swift 包。
 
 ~~~sh
-git clone https://github.com/HeiGeAi/XiaoXie.git
-cd XiaoXie
+git clone https://github.com/HeiGeAi/rest.git
+cd rest
 ./build.sh
 open "build/休息休息.app"
 ~~~
