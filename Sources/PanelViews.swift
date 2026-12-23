@@ -212,7 +212,7 @@ struct RootPanelView: View {
                 Image(systemName: "leaf.fill")
                     .font(.system(size: 13.5, weight: .semibold))
                     .foregroundStyle(BrandPalette.emerald)
-                Text("小歇")
+                Text(AppIdentity.name)
                     .font(.system(size: 15, weight: .bold))
             }
             .fixedSize()
@@ -270,7 +270,7 @@ struct RootPanelView: View {
                     NSWorkspace.shared.open(store.folder)
                 }
                 Divider()
-                Button("退出小歇") { NSApplication.shared.terminate(nil) }
+                Button("退出\(AppIdentity.name)") { NSApplication.shared.terminate(nil) }
             } label: {
                 Image(systemName: "ellipsis.circle")
                     .font(.system(size: 15))
@@ -812,7 +812,7 @@ private struct InsightsView: View {
                                         ? Color(red: 0.42, green: 0.52, blue: 0.62).opacity(0.75)
                                         : Color(red: 0.28, green: 0.37, blue: 0.46).opacity(0.45)
                                 )
-                                legendDot(label: "小歇", color: BrandPalette.emerald)
+                                legendDot(label: "休息", color: BrandPalette.emerald)
                                 legendDot(label: "超时", color: BrandPalette.fillAccent(scheme, warn: true))
                             }
                         }
@@ -1350,8 +1350,8 @@ private struct SettingsPanelView: View {
             note("快捷键 ⌃⌥R 开始休息，⌃⌥F 切换专注。休息由键鼠空闲和锁屏估算，无法判断你是否真的站了起来。")
             SurfaceCard {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("小歇 5.6.1").font(.system(size: 14, weight: .semibold))
-                    Text("休息记录和偏好只存本机。小歇不保存指针轨迹、按键内容、音频、对话或余额。AI 联动可单独关闭。")
+                    Text(AppIdentity.versionLabel).font(.system(size: 14, weight: .semibold))
+                    Text("休息记录和偏好只存本机。不保存指针轨迹、按键内容、音频、对话或余额。AI 联动可单独关闭。")
                         .font(.system(size: 12)).lineSpacing(4).foregroundStyle(.secondary)
                     Button("打开本地数据目录") { NSWorkspace.shared.open(store.folder) }.buttonStyle(.link)
                 }.frame(maxWidth: .infinity, alignment: .leading)

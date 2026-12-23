@@ -36,7 +36,7 @@ extension MimiPreview {
                         Text("咪咪散步").font(.system(size: 19, weight: .bold)).foregroundColor(.white),
                         at: CGPoint(x: 26, y: 30), anchor: .leading)
                     context.draw(
-                        Text("小歇 5.6.1").font(.system(size: 11.5, weight: .medium)).foregroundColor(.white.opacity(0.78)),
+                        Text(AppIdentity.versionLabel).font(.system(size: 11.5, weight: .medium)).foregroundColor(.white.opacity(0.78)),
                         at: CGPoint(x: 27, y: 53), anchor: .leading)
                 }.frame(width: 600, height: 324)
                 let render = ImageRenderer(content: scene)

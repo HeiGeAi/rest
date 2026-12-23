@@ -120,7 +120,7 @@ extension MimiPreview {
                         Image(systemName: "moon.stars.fill").foregroundStyle(Color(ink: 0x446498))
                         Text("咪咪捞月").font(.system(size: 16, weight: .bold))
                         Spacer()
-                        Text("小歇 5.6.1").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.secondary)
+                        Text(AppIdentity.versionLabel).font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.secondary)
                     }.frame(width: 360, height: 46)
                     PondStageView(store: store, preview: game, aim: cursor, bestBefore: best)
                         .overlay(alignment: .topLeading) {

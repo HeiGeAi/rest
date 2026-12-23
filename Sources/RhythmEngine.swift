@@ -19,7 +19,7 @@ enum NudgeReason: String, Codable, Equatable {
 
     var badgeText: String {
         switch self {
-        case .agentWindow: return "趁空小歇"
+        case .agentWindow: return "趁空休息"
         case .naturalPause: return "起身活动"
         case .hardLimit: return "久坐满时"
         case .bedtime: return "晚间收工"

@@ -1,6 +1,8 @@
-# Working on XiaoXie
+# Working on 休息休息
 
 Read [the overview](README.en.md) and [privacy notes](docs/PRIVACY.md) before changing behavior. Keep user-facing UI in Simplified Chinese. The target is Apple silicon and macOS 14 or later, using Swift 5 language mode with AppKit and SwiftUI.
+
+The product name is 休息休息. Use `Info.plist` for the display name and version. Keep the repository path, `local.blake.XiaoXie` bundle and data identifier, `XiaoXieStatusItemV2` menu bar key and `xiaoxie-mimi` pet ID stable across upgrades.
 
 ## Where changes belong
 
@@ -15,7 +17,7 @@ Use a logged-in graphical session with standard motion settings. Tests use isola
 
 | Command | Result |
 | --- | --- |
-| `./build.sh` | Produces an ad hoc signed `build/小歇.app`. Use a new directory for another build. |
+| `./build.sh` | Produces an ad hoc signed `build/休息休息.app`. Use a new directory for another build. |
 | `./test.sh` | Compiles with warnings as errors, checks the pet pack and runs both Los Angeles and Shanghai suites, including offscreen AppKit tests. |
 | `./test.sh --lifecycle` | Also measures a real reminder timer and a complete walk, preview, expiry and return in each time zone. |
 | `./preview.sh` | Renders six synthetic demos into `Checks/`. Requires FFmpeg with libx264 and ffprobe. |

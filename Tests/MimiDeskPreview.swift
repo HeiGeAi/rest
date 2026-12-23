@@ -147,7 +147,7 @@ extension MimiPreview {
                             Text(title).font(.system(size: 18, weight: .semibold)).foregroundColor(.white),
                             at: CGPoint(x: 25, y: 25), anchor: .leading)
                         c.draw(
-                            Text("小歇 5.6.1    ·    桌面演示    ·    模拟任务").font(.system(size: 11.5, weight: .medium))
+                            Text("\(AppIdentity.versionLabel)    ·    桌面演示    ·    模拟任务").font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(.white.opacity(0.82)),
                             at: CGPoint(x: 26, y: 46), anchor: .leading)
                         cat.drawDesktop(b.joint(screenX, screenY, 0, MimiGait.scale * 1.24))

@@ -4,7 +4,12 @@ umask 077
 cd "$(dirname "$0")"
 source Tools/macos-sdk.sh
 out="${1:-build}"
-bundle="$out/小歇.app"
+name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' Info.plist)
+if [[ -z "$name" || "$name" == */* || "$name" != "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' Info.plist)" ]]; then
+    echo "Expected one valid app name in Info.plist" >&2
+    exit 1
+fi
+bundle="$out/$name.app"
 if [[ -e "$bundle" || -L "$bundle" ]]; then
  echo "构建目录中已有成品，请选择新目录。"; exit 1
 fi

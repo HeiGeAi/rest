@@ -1,4 +1,4 @@
-<h1 align="center">XiaoXie · 小歇</h1>
+<h1 align="center">休息休息 · XiuXiXiuXi</h1>
 <p align="center"><strong>Mimi walks to the center of your Mac screen when it’s time to stretch.</strong></p>
 
 <p align="center">
@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.1/XiaoXie-5.6.1-arm64.dmg"><b>Download 5.6.1 for Mac</b></a> ·
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.1">ZIP and checksums</a> ·
+  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>Download 5.6.2 for Mac</b></a> ·
+  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.2">ZIP and checksums</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
@@ -18,15 +18,17 @@
   <br><sub>10-second preview. The desktop, tasks and account data are simulated.</sub>
 </p>
 
-XiaoXie is a native macOS menu bar app. While you work, Mimi roams your desktop and occasionally settles down for a nap. When a break is due, she waits for a pause in your typing. You can just step away and check your break count when you return.
+**休息休息** (XiuXiXiuXi) is a native macOS menu bar app. While you work, Mimi roams your desktop and occasionally settles down for a nap. When a break is due, she waits for a pause in your typing. You can just step away and check your break count when you return.
 
 ## Install
 
-1. Use an **Apple silicon Mac running macOS 14 or later**. The interface is in Simplified Chinese. Open the DMG and drag **小歇** into **Applications**. For the ZIP, extract it first. Quit any existing copy before upgrading.
-2. Launch **小歇**. Click the leaf or elapsed minutes in your menu bar. The app has no Dock icon.
+> **Upgrading from XiaoXie** · Starting with 5.6.2, the app has a new name, **休息休息**. Quit **小歇** from the menu bar before opening the new app. Both use the same data folder, so your settings, breaks, desktop position and game progress carry over. Please run only one copy at a time.
+
+1. Use an **Apple silicon Mac running macOS 14 or later**. The interface is in Simplified Chinese. Open the DMG and drag **休息休息** into **Applications**. For the ZIP, extract it first.
+2. Launch **休息休息**. Click the leaf or elapsed minutes in your menu bar. The app has no Dock icon.
 3. Choose **设置 → 休息提醒 → 右上角浮卡 → 预览** for a 10-second preview. Mimi returns to her original spot without adding a break.
 
-The binaries are ad hoc signed and have not been notarized by Apple. macOS may warn you on first launch. Check the download source and compare the output of `shasum -a 256 XiaoXie-5.6.1-arm64.dmg` with the matching entry in `SHA256SUMS.txt`. Substitute the ZIP filename if needed. See [Apple’s guide](https://support.apple.com/en-us/102445) or build from source below.
+The binaries are ad hoc signed and have not been notarized by Apple. macOS may warn you on first launch. Check the download source and compare the output of `shasum -a 256 XiuXiXiuXi-5.6.2-arm64.dmg` with the matching entry in `SHA256SUMS.txt`. Substitute the ZIP filename if needed. See [Apple’s guide](https://support.apple.com/en-us/102445) or build from source below.
 
 ## Meet Mimi
 
@@ -70,7 +72,7 @@ Use Xcode or Command Line Tools with a matching macOS SDK on an Apple silicon Ma
 git clone https://github.com/HeiGeAi/XiaoXie.git
 cd XiaoXie
 ./build.sh
-open "build/小歇.app"
+open "build/休息休息.app"
 ~~~
 
 For a second build use a fresh path such as `./build.sh build-next`. Set `SDKROOT` to select a specific macOS SDK. See the [contributor guide](AGENTS.md) for testing, packaging and previews, and the [changelog](CHANGELOG.md) for release history.

@@ -29,7 +29,7 @@ struct MimiBalancePage: View {
     private var caption: String {
         guard let (row, meter) = featured else {
             if !rows.isEmpty { return "暂时没有有效读数" }
-            return "Orca 可能联网更新，小歇不保存余额"
+            return "Orca 可能联网更新，余额不写入本地记录"
         }
         if row.restricted { return "本机 Orca 提示余额受限" }
         let extra = row.available(at: store.now).first { $0.isBalance && $0 != meter }
@@ -256,7 +256,7 @@ struct MimiBalancePage: View {
             Text(
                 store.config.quotaMode == .desktop
                     ? "鼠标停在咪咪头顶的提示条上可查看余额。固定工具后，头顶优先显示它的金额或积分。"
-                    : "右键菜单栏图标可查看余额。Orca 可能联网更新用量。关闭后小歇停止读取并清空余额。"
+                    : "右键菜单栏图标可查看余额。Orca 可能联网更新用量。关闭后停止读取并清空余额。"
             )
             .font(.system(size: 11)).foregroundStyle(.secondary).lineSpacing(2).fixedSize(
                 horizontal: false, vertical: true

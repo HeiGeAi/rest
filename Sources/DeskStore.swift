@@ -365,7 +365,7 @@ final class DeskStore: ObservableObject {
                 // Older encoders would discard unknown fields on the next save.
                 guard loaded.version <= state.version else {
                     blockedStorage = true
-                    fault = "记录来自新版小歇，请升级后再保存。原文件已保留。"
+                    fault = "记录来自更高版本，请升级后再保存。原文件已保留。"
                     return
                 }
                 loaded.config.sanitize()

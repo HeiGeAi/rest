@@ -141,6 +141,13 @@ func runIntegrationSuite(_ app: AppController) {
     precondition(app.statusItem.button?.image != nil, "Missing rendered menu item image")
     precondition(app.statusItem.isVisible, "The isolated status item must be displayable")
     app.statusItem.isVisible = false
+    precondition(AppIdentity.name == "休息休息" && !AppIdentity.version.isEmpty)
+    precondition(app.statusItem.button?.accessibilityLabel() == AppIdentity.name)
+    precondition(app.statusItem.button?.toolTip?.hasPrefix(AppIdentity.name + " · ") == true)
+    let productMenu = app.buildContextMenu()
+    precondition(productMenu.item(withTag: 1)?.title == "打开休息休息")
+    precondition(productMenu.item(withTag: 3)?.title == "退出休息休息")
+    print("Product name, accessibility label, status tooltip and menu items passed")
     precondition(!app.popover.isShown && app.hud.panel == nil && !app.edgeAura.isVisible && !app.cabin.isVisible)
     precondition(NSApp.activationPolicy() == .accessory && !NSApp.isActive)
 
@@ -744,7 +751,7 @@ func runIntegrationSuite(_ app: AppController) {
         precondition(!NSApp.isActive && NSApp.keyWindow == nil)
         precondition(NSWorkspace.shared.frontmostApplication?.processIdentifier != ProcessInfo.processInfo.processIdentifier)
         print("Foreground activation events received by test process: 0. No key window.")
-        print("IntegrationSuite v5.6.1 passed. Frontmost application unchanged: \(unchanged)")
+        print("IntegrationSuite v\(AppIdentity.version) passed. Frontmost application unchanged: \(unchanged)")
 
         store.save(force: true)
         if store.folder.lastPathComponent.hasPrefix("XiaoXieV2Checks-") {

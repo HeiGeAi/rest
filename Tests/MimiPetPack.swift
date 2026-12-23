@@ -117,7 +117,7 @@ import SwiftUI
             animations[clip.0] = ["row": row, "frames": clip.1.count, "frameDurationsMs": clip.1] as [String: Any]
         }
         let fields: [String: Any] = [
-            "id": "xiaoxie-mimi", "displayName": "咪咪", "description": "小歇里的橘猫。陪你敲键盘，等你时会抬头张望。",
+            "id": "xiaoxie-mimi", "displayName": "咪咪", "description": "来自“\(AppIdentity.name)”的橘猫咪咪。陪你敲键盘，等你时会抬头张望。",
             "spritesheetPath": "spritesheet.webp", "frame": ["width": 192, "height": 208],
             "fps": 8, "defaultAnimation": "idle", "animations": animations,
         ]

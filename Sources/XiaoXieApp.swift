@@ -2,6 +2,27 @@ import AppKit
 import CoreGraphics
 import SwiftUI
 
+// The unbundled test and demo executables use the same metadata as the shipped app.
+enum AppIdentity {
+    private static let info: [String: Any] = {
+        #if TESTING || INTEGRATION
+            let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+                .deletingLastPathComponent().appendingPathComponent("Info.plist")
+            guard let data = try? Data(contentsOf: file),
+                let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil)
+                    as? [String: Any]
+            else { preconditionFailure("Missing Info.plist in the source tree") }
+            return plist
+        #else
+            return Bundle.main.infoDictionary ?? [:]
+        #endif
+    }()
+
+    static let name = info["CFBundleDisplayName"] as? String ?? "休息休息"
+    static let version = info["CFBundleShortVersionString"] as? String ?? ""
+    static let versionLabel = version.isEmpty ? name : "\(name) \(version)"
+}
+
 struct BadgeSpec: Equatable {
     enum Style: Equatable {
         case quietTemplate
@@ -674,7 +695,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSPopoverDelegate, N
             button.action = #selector(handleStatusClick(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             button.imagePosition = .imageOnly
-            button.setAccessibilityLabel("小歇")
+            button.setAccessibilityLabel(AppIdentity.name)
         }
 
         popover.behavior = .transient
@@ -962,13 +983,13 @@ final class AppController: NSObject, NSApplicationDelegate, NSPopoverDelegate, N
         }
         let tip: String
         if store.isResting {
-            tip = "小歇 · 休息剩余 \(countdownLabel(store.restRemaining))"
+            tip = "\(AppIdentity.name) · 休息剩余 \(countdownLabel(store.restRemaining))"
         } else if store.focusing {
-            tip = "小歇 · 专注静音至 \(store.focusEndText)"
+            tip = "\(AppIdentity.name) · 专注静音至 \(store.focusEndText)"
         } else if store.isBedtimeOverdue {
-            tip = "小歇 · 到收工时间了"
+            tip = "\(AppIdentity.name) · 到收工时间了"
         } else {
-            tip = "小歇 · 连续使用 \(store.sitMinutes) 分钟 · 今日休息 \(store.todayStats.standCount)/\(store.config.dailyStandGoal) 次"
+            tip = "\(AppIdentity.name) · 连续使用 \(store.sitMinutes) 分钟 · 今日休息 \(store.todayStats.standCount)/\(store.config.dailyStandGoal) 次"
         }
         if button.toolTip != tip {
             button.toolTip = tip
@@ -1044,7 +1065,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSPopoverDelegate, N
                     backing: .buffered,
                     defer: false
                 )
-                win.title = "小歇"
+                win.title = AppIdentity.name
                 win.isReleasedWhenClosed = false
                 win.delegate = self
                 win.contentView = NSHostingView(rootView: PanelHost(store: store, panel: makeRootPanelView()))
@@ -1081,7 +1102,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSPopoverDelegate, N
             menu.addItem(m)
         }
 
-        item("打开小歇面板", tag: 1)
+        item("打开\(AppIdentity.name)", tag: 1)
         if store.config.mimiMode {
             if store.mayPositionMimi {
                 item("调整咪咪的位置", tag: 5)
@@ -1119,7 +1140,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSPopoverDelegate, N
         }
         menu.addItem(.separator())
         item("偏好设置…", tag: 2)
-        item("退出小歇", tag: 3)
+        item("退出\(AppIdentity.name)", tag: 3)
         return menu
     }
 

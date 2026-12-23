@@ -1,5 +1,5 @@
-<h1 align="center">小歇 · XiaoXie</h1>
-<p align="center"><strong>坐久了，橘猫咪咪会走到屏幕中央，招呼你起来走走。</strong></p>
+<h1 align="center">休息休息</h1>
+<p align="center"><strong>坐久了，咪咪陪你起来走走。</strong></p>
 
 <p align="center">
   <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-30485D.svg">
@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.1/XiaoXie-5.6.1-arm64.dmg"><b>下载 Mac 版 5.6.1</b></a> ·
-  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.1">ZIP 与校验文件</a> ·
+  <a href="https://github.com/HeiGeAi/XiaoXie/releases/download/v5.6.2/XiuXiXiuXi-5.6.2-arm64.dmg"><b>下载 Mac 版 5.6.2</b></a> ·
+  <a href="https://github.com/HeiGeAi/XiaoXie/releases/tag/v5.6.2">ZIP 与校验文件</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -18,14 +18,16 @@
   <br><sub>10 秒提醒预览。桌面背景、任务和统计数据均为演示内容。</sub>
 </p>
 
-小歇住在 Mac 菜单栏里。你打字时，她可以在桌边散步，找个地方睡觉。到休息时间，她会等你手头有个停顿再走过来。你可以直接起身，回来时再看今天休息了几次。
+**休息休息** 是一款 Mac 菜单栏久坐提醒工具。你打字时，橘猫咪咪在桌边散步，困了就趴下睡一会儿。到了休息时间，她会等你停下手里的活，走到屏幕中央朝你招招爪。你可以直接起身，回来时再看今天休息了几次。
 
 [安装](#安装) · [和咪咪玩](#和咪咪玩) · [休息怎么算](#休息怎么算) · [连接工具](#连接工具) · [从源码构建](#从源码构建) · [版本记录](CHANGELOG.md)
 
 ## 安装
 
-1. 使用搭载 **Apple 芯片、macOS 14 或更新版本** 的 Mac。界面为简体中文。下载上面的 DMG，打开后把 **小歇** 拖到 **Applications**。使用 ZIP 时，先解压再拖入应用程序文件夹。
-2. 启动小歇，点击屏幕右上角的叶子或分钟数。小歇没有 Dock 图标。升级前先从菜单栏退出旧版，保留原来的数据目录。
+> **从旧版升级**　5.6.2 起，“小歇”改名为“休息休息”。先从菜单栏退出旧版，再打开新版。两者使用同一份本地记录，设置、咪咪的落点和游戏进度都能接续。无需迁移文件，请勿同时运行两个版本。
+
+1. 使用搭载 **Apple 芯片、macOS 14 或更新版本** 的 Mac。界面为简体中文。下载上面的 DMG，打开后把 **休息休息** 拖到 **Applications**。使用 ZIP 时，先解压再拖入应用程序文件夹。
+2. 启动 **休息休息**，点击屏幕右上角的叶子或分钟数。应用没有 Dock 图标。
 3. 想马上看到咪咪走来，打开 **设置 → 休息提醒**，点 **右上角浮卡** 旁的 **预览**。10 秒后她会回到原处，这次预览不计入休息。
 
 发行包使用本机临时签名，未经 Apple 公证。首次打开时 macOS 可能提示无法验证开发者。请核对下载来源和校验值，参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。也可以直接[从源码构建](#从源码构建)。
@@ -36,8 +38,8 @@
 在下载所在目录执行与你选的安装包对应的命令，把结果与同一版本 `SHA256SUMS.txt` 中的同名行核对。
 
 ~~~sh
-shasum -a 256 XiaoXie-5.6.1-arm64.dmg
-shasum -a 256 XiaoXie-5.6.1-arm64.zip
+shasum -a 256 XiuXiXiuXi-5.6.2-arm64.dmg
+shasum -a 256 XiuXiXiuXi-5.6.2-arm64.zip
 ~~~
 
 </details>
@@ -56,7 +58,7 @@ shasum -a 256 XiaoXie-5.6.1-arm64.zip
 
 ## 休息怎么算
 
-| 场景 | 小歇会做什么 |
+| 场景 | 提醒方式 |
 | --- | --- |
 | 平时工作 | 默认连续使用 45 分钟，休息 2 分钟，每天目标 6 次。可调提醒强度和收工时间。 |
 | 咪咪走来 | 提醒以开始时指针所在的屏幕为准。浮卡收起后她还在。挡住工作时可拖走，这轮她会留在你选的位置。 |
@@ -74,11 +76,11 @@ shasum -a 256 XiaoXie-5.6.1-arm64.zip
 
 - **AI 联动** 可连接正在本机运行的 Orca，或读取本机 DSH-pet 的任务状态。这里也能在访达显示[咪咪宠物包](Assets/咪咪.codex-pet/)，供 Orca 导入。
 - **余额** 需要先连接 Orca。可选 **仅菜单** 或 **咪咪和菜单**。悬停在头顶的提示条上看明细。演示图使用模拟账户。Orca 可能联网更新用量。
-- **休息提醒 → Agent 运行时趁空提醒** 是独立开关。开启后，小歇检查近期本机会话文件，用文件时间和日志末尾的任务标记判断工作间隙。
+- **休息提醒 → Agent 运行时趁空提醒** 是独立开关。开启后会检查近期本机会话文件，用文件时间和日志末尾的任务标记判断工作间隙。
 
 <br clear="right">
 
-休息记录与偏好存放在 `~/Library/Application Support/local.blake.XiaoXie/`。在 **设置 → 通用** 可打开该目录。小歇不保存按键内容、鼠标轨迹、对话、录音或账户余额。详见[数据与隐私](docs/PRIVACY.md)。
+休息记录与偏好存放在 `~/Library/Application Support/local.blake.XiaoXie/`。在 **设置 → 通用** 可打开该目录。应用不保存按键内容、鼠标轨迹、对话、录音或账户余额。详见[数据与隐私](docs/PRIVACY.md)。
 
 ## 从源码构建
 
@@ -88,7 +90,7 @@ shasum -a 256 XiaoXie-5.6.1-arm64.zip
 git clone https://github.com/HeiGeAi/XiaoXie.git
 cd XiaoXie
 ./build.sh
-open "build/小歇.app"
+open "build/休息休息.app"
 ~~~
 
 构建脚本保护已有成品。再次构建时指定新目录，例如 `./build.sh build-next`。如有多个 SDK，可将 `SDKROOT` 指向与编译器配套的 macOS SDK。开发与验收步骤见[贡献说明](AGENTS.md)。

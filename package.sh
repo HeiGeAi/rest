@@ -9,7 +9,8 @@ if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 1
 fi
 out="${1:-dist/$version}"
-stem="XiaoXie-$version-arm64"
+name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' Info.plist)
+stem="XiuXiXiuXi-$version-arm64"
 if [[ -e "$out" || -L "$out" ]]; then
     echo "Choose a new output directory. Already exists: $out" >&2
     exit 1
@@ -18,7 +19,7 @@ export COPYFILE_DISABLE=1
 tmp="$(mktemp -d -t XiaoXieRelease)"
 trap 'rm -rf "$tmp"' EXIT
 ./build.sh "$tmp/volume"
-app="$tmp/volume/小歇.app"
+app="$tmp/volume/$name.app"
 chmod -R u=rwX,go=rX "$app"
 codesign --verify --deep --strict "$app"
 cmp LICENSE "$app/Contents/Resources/LICENSE"
@@ -27,11 +28,11 @@ cmp LICENSE "$app/Contents/Resources/LICENSE"
 ditto -c -k --keepParent --norsrc --noextattr --noacl "$app" "$tmp/$stem.zip"
 unzip -tq "$tmp/$stem.zip"
 ditto -x -k "$tmp/$stem.zip" "$tmp/unpacked"
-diff -qr "$app" "$tmp/unpacked/小歇.app"
-codesign --verify --deep --strict "$tmp/unpacked/小歇.app"
+diff -qr "$app" "$tmp/unpacked/$name.app"
+codesign --verify --deep --strict "$tmp/unpacked/$name.app"
 
 ln -s /Applications "$tmp/volume/Applications"
-hdiutil create -quiet -volname "小歇" -format UDZO -fs HFS+ \
+hdiutil create -quiet -volname "$name" -format UDZO -fs HFS+ \
     -srcfolder "$tmp/volume" "$tmp/$stem.dmg"
 hdiutil verify -quiet "$tmp/$stem.dmg"
 (
